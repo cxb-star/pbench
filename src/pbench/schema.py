@@ -200,8 +200,8 @@ class Check(BaseModel):
                 errors.append(f"正则无法编译: {exc}")
 
         if base == "length":
-            if self.min is None and self.max is None:
-                errors.append("length 至少需要 min / max 之一")
+            if self.gate and self.min is None and self.max is None:
+                errors.append("length 至少需要 min / max 之一（gate=false 的度量检查可省略）")
             if self.min is not None and self.max is not None and self.min > self.max:
                 errors.append("length 的 min 不能大于 max")
 

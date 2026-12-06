@@ -215,6 +215,13 @@ def test_length_requires_bound() -> None:
     assert "min / max" in error_text(ei)
 
 
+def test_length_metric_without_bounds_is_ok() -> None:
+    c = check(type="length", gate=False, metric="out_len")
+
+    assert c.min is None
+    assert c.max is None
+
+
 def test_length_min_cannot_exceed_max() -> None:
     with pytest.raises(ValidationError) as ei:
         check(type="length", min=10, max=5)
