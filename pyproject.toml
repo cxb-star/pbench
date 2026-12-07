@@ -16,6 +16,9 @@ dependencies = [
     "typer>=0.12",
 ]
 
+[project.scripts]
+pbench = "pbench.cli:app"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
