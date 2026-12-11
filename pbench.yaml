@@ -1,0 +1,25 @@
+# pbench 任务配置（阶段 A 默认实例，对应 `pbench run` 的 --config 缺省值）。
+#
+# 定位：让 `pbench run` 开箱可跑。当前指向一个 4 条演示数据集
+# （data/demo/gr_smoke.jsonl，python solver，离线不联网）。
+# 正式 50~100 条评测集整理出来后，替换 dataset / solver / headline / judge 即可，
+# 不要为迁就 prompt 改 data/ 里的 case（spec §2.5 数据集冻结）。
+#
+# 真实模型调用：把 solver.type 改成 prompt、配 llmgw_task，并保证有 llmgw.yaml
+# （--llmgw-config 或 LLMGW_CONFIG 或当前目录 llmgw.yaml）。未配 judge 时，
+# 数据集中若含 llm_judge 检查会被 validate 拒绝（评委必须显式配置，无默认）。
+
+task: gr_smoke
+dataset: data/demo/gr_smoke.jsonl
+solver:
+  type: python
+  entry: gr_smoke_solver:run   # module:func；相对 base_dir 找 gr_smoke_solver.py
+epochs:
+  n: 2
+  min_pass: 1
+  must_pass_min_pass: 1
+headline: case_pass_rate
+parse:
+  mode: strict
+gate:
+  max_cost_usd: 2.0

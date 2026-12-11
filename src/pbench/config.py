@@ -117,6 +117,9 @@ class TaskConfig(BaseModel):
     judge: JudgeConfig | None = None
     gate: GateConfig = Field(default_factory=GateConfig)
     baseline: str | None = None
+    #: 内部字段：CLI 注入「相对路径基准目录」（prompt / judge 提示词 / 数据集解析用），
+    #: 用户无需在 pbench.yaml 里写；缺省为配置所在目录。
+    base_dir: str = "."
 
     @field_validator("headline")
     @classmethod

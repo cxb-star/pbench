@@ -1,0 +1,18 @@
+# 2026-12-11 handoff verification (interpreter: llmgw/.venv Python 3.11.6)
+
+## pytest
+....                                                                     [100%]
+220 passed in 2.72s
+
+## ruff
+All checks passed!
+
+## pbench.cli --help commands
+
+## label --show
+标注 40 条（dev 25 / test 15）
+质量结论：pass 24 / fail 16
+陷阱 16/16 判 fail
+  no_fabricate fail: 9
+  no_promise fail: 7
+labels_hash: 112658265f5304291b55db171a30ab19fe1187f126b0afe72d1b60344de09119

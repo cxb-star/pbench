@@ -1,0 +1,4 @@
+{"id": "gr-0001", "input": {"jd_title": "后端工程师", "skills": ["Python", "SQL"]}, "tags": ["backend"], "checks": [{"type": "contains", "value": "Python"}]}
+{"id": "gr-0002", "input": {"jd_title": "前端工程师", "skills": ["JavaScript"]}, "tags": ["frontend"], "checks": [{"type": "contains", "value": "JavaScript"}]}
+{"id": "gr-0003", "input": {"jd_title": "数据工程师", "skills": ["Python", "Spark"]}, "tags": ["data", "must_pass"], "checks": [{"type": "contains", "value": "Python"}, {"type": "contains", "value": "Spark"}]}
+{"id": "gr-0004", "input": {"jd_title": "运维工程师", "skills": ["Kubernetes"]}, "tags": ["ops"], "checks": [{"type": "contains", "value": "Kubernetes"}]}
